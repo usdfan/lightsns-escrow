@@ -1,0 +1,74 @@
+name: Build and release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # One-time browser upload import; regular releases skip this step.
+      - name: Import reviewed source archive if present
+        if: hashFiles('source-import.zip') != ''
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import hashlib, zipfile
+          archive = Path('source-import.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == Path('source-import.sha256').read_text().split()[0]
+          allowed = {'src', 'wit', 'frontend', 'catalog', 'tests', 'tools'}
+          roots = {'AGENTS.md', '.gitignore', 'Cargo.toml', 'Cargo.lock', 'module.toml', 'manifest.json', 'rust-toolchain.toml', 'build.py', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'RELEASE_NOTES.md'}
+          with zipfile.ZipFile(archive) as z:
+              assert sum(i.file_size for i in z.infolist()) < 10_000_000
+              for i in z.infolist():
+                  p = PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
+                  assert p.parts[0] in allowed or (len(p.parts) == 1 and p.name in roots)
+                  assert not any(s in {'.git', '.github', '.tools', 'target', 'qa', 'docs', '.env'} for s in p.parts)
+                  dest = Path(i.filename)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(i))
+          archive.unlink()
+          Path('source-import.sha256').unlink()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Publish reviewed LightSNS escrow source'
+          git push origin HEAD:main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned Rust toolchain
+        run: rustup show
+      - name: Check versions and release tag
+        run: |
+          python3 - <<'PY'
+          import json, tomllib, os
+          from pathlib import Path
+          version = json.loads(Path('manifest.json').read_text())['module']['version']
+          assert tomllib.loads(Path('Cargo.toml').read_text())['package']['version'] == version
+          if os.environ['GITHUB_REF'].startswith('refs/tags/'):
+              assert os.environ['GITHUB_REF_NAME'] == 'v' + version
+          PY
+      - run: cargo test --locked --lib
+      - run: node --test tests/frontend.test.cjs
+      - run: cargo build --locked --target wasm32-wasip2 --release
+      - run: python3 build.py
+      - name: Publish installable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('manifest.json'))['module']['version'])")
+          gh release create "v$version" "dist/lightsns-escrow-$version.lsmod" "dist/lightsns-escrow-$version.lsmod.sha256" --target "$(git rev-parse HEAD)" --title "论坛担保交易 $version" --notes-file RELEASE_NOTES.md
