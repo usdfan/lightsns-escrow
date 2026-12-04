@@ -1,0 +1,36 @@
+{
+  "module": {
+    "id": "lightsns-escrow",
+    "version": "0.1.16",
+    "display-name": "论坛担保交易",
+    "summary": "买卖双方确认条款，余额托管、按周期计费、交付、自动结算和争议裁决。"
+  },
+  "catalog": {
+    "module-type": "page",
+    "platform": "pc",
+    "author": "USD Forum",
+    "price": {
+      "amount": "0",
+      "price-type": "cny"
+    },
+    "page-route": {
+      "path": "/escrow",
+      "title": "担保交易",
+      "platform": "any"
+    },
+    "admin-page": {
+      "title": "担保交易",
+      "icon": "remix-icon ri-shield-check-line",
+      "settings-entry": true
+    },
+    "mount-points": [
+      {
+        "source": "page.mobile"
+      }
+    ],
+    "author-uri": "https://github.com/usdfan/lightsns-escrow"
+  },
+  "runtime": {
+    "component": "backend/module.wasm"
+  }
+}

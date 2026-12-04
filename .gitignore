@@ -1,0 +1,16 @@
+.tools/
+target/
+backend/
+dist/
+__pycache__/
+preview/
+qa/
+docs/
+.publish/
+.env
+.env.*
+*.pem
+*.key
+*test-accounts*
+*测试账号*
+VALIDATION.md

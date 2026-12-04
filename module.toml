@@ -1,0 +1,4 @@
+module-id = "lightsns-escrow"
+frontend-only = false
+cargo-package = "lightsns-escrow"
+

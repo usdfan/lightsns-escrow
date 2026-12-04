@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="190" viewBox="0 0 320 190" role="img" aria-labelledby="title desc">
+  <title id="title">用户主页的社区号位置示意</title>
+  <desc id="desc">头像及内容、回复、关注、粉丝统计栏下方的个人资料区域，绿色框内显示社区号和复制按钮。</desc>
+  <rect width="320" height="190" rx="10" fill="#f4f7f6"/>
+  <rect x="9" y="9" width="302" height="91" rx="8" fill="#fff" stroke="#dce7e1"/>
+  <path d="M17 9h286a8 8 0 0 1 8 8v36H9V17a8 8 0 0 1 8-8" fill="#deeee5"/>
+  <g font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <text x="74" y="36" font-size="14" font-weight="600" fill="#253b32">用户昵称</text>
+    <text x="256" y="27" font-size="10" fill="#526d5d">位置示意</text>
+    <circle cx="39" cy="59" r="21" fill="#fff"/>
+    <circle cx="39" cy="59" r="18" fill="#a3c9b5"/>
+    <text x="39" y="65" text-anchor="middle" font-size="17" fill="#285743">用</text>
+    <g text-anchor="middle" font-size="11" fill="#687880">
+      <text x="98" y="76">内容</text><text x="156" y="76">回复</text><text x="214" y="76">关注</text><text x="272" y="76">粉丝</text>
+    </g>
+    <rect x="9" y="111" width="302" height="59" rx="8" fill="#fff" stroke="#dce7e1"/>
+    <rect x="21" y="122" width="237" height="33" rx="6" fill="#eaf6f0" stroke="#0a7560" stroke-width="1.5"/>
+    <text x="33" y="143" font-size="13" font-weight="600" fill="#0a7560">社区号：123456789</text>
+    <g transform="translate(224 129) scale(.6)" color="#0a7560"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg></g>
+    <g transform="translate(260 132) scale(.55)" color="#0a7560"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg></g><text x="291" y="143" text-anchor="middle" font-size="11" fill="#0a7560">这里</text>
+    <text x="160" y="183" text-anchor="middle" font-size="10" fill="#687880">资料区域中的「社区号」，旁边可点击复制</text>
+  </g>
+</svg>
